@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gpu-gate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Wait for a free GPU, claim it, and run a command on it."
 readme = "README.md"
 requires-python = ">=3.10"
