@@ -24,8 +24,8 @@ gpu-gate: waiting for a free GPU ...
 ## Install
 
 ```console
-$ pip install gpu-gate                 # from PyPI, once released
-$ pip install git+https://github.com/jmweb-org/gpu-gate   # latest, available now
+$ pip install gpu-gate
+$ uv tool install gpu-gate   # isolated CLI install, if you use uv
 ```
 
 It requires an NVIDIA driver at run time. The NVML binding
