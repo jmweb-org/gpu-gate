@@ -45,6 +45,18 @@ are met, claims the chosen device(s), exports `CUDA_VISIBLE_DEVICES`, and execs
 the command. Its own exit code is the command's exit code, so it drops cleanly
 into scripts and CI.
 
+To claim two GPUs for a single command, use `--count 2`. The memory
+requirement applies to **each** GPU. For example, if devices 1 and 3 are
+selected, the child process sees:
+
+```console
+$ gpu-gate run --count 2 --min-free-mb 8000 -- python -c 'import os; print(os.environ["CUDA_VISIBLE_DEVICES"])'
+1,3
+```
+
+Replace the Python snippet with your training command. `gpu-gate` launches
+it once with both devices visible; your program decides how to use them.
+
 Common options:
 
 | Option | Meaning |
